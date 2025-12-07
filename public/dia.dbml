@@ -1,0 +1,169 @@
+Table users {
+    id integer [primary key]
+    name varchar
+    email varchar
+    password varchar
+}
+Table roles {
+    id integer [primary key]
+    name varchar
+}
+Table users_roles {
+    user_id integer [ref: > users.id]
+    role_id integer [ref: > roles.id]
+}
+Table docentes {
+    id integer [primary key]
+    usuario_id integer [ref: > users.id]
+    nombres varchar
+    paterno varchar
+    materno varchar
+    ci varchar
+    fecha_nacimiento date
+    telefono varchar
+    profesion varchar
+    direccion text
+    foto varchar
+}
+Table administrativos {
+    id integer [primary key]
+    usuario_id integer [ref: > users.id]
+    nombres varchar
+    paterno varchar
+    materno varchar
+    ci varchar
+    fecha_nacimiento date
+    telefono varchar
+    profesion varchar
+    direccion text
+}
+Table estudiantes {
+    id integer [primary key]
+    usuario_id integer [ref: > users.id]
+    nombres varchar
+    paterno varchar
+    materno varchar
+    ci varchar
+    fecha_nacimiento date
+    telefono varchar
+    ref_celular varchar
+    parentesco varchar
+    profesion varchar
+    direccion text
+    foto varchar
+    estado varchar
+}
+Table docente_formacion {
+    id integer [primary key]
+    docente_id integer [ref: > docentes.id]
+    titulo varchar
+    institucion varchar
+    nivel varchar
+    ano_graduacion integer
+    archivo varchar
+}
+Table configuraciones {
+    id integer [primary key]
+    nombre varchar
+    descripcion text
+    direccion text
+    telefono varchar
+    email varchar
+    web varchar
+    logo varchar
+}
+Table gestiones {
+    id integer [primary key]
+    nombre varchar
+}
+Table niveles {
+    id integer [primary key]
+    nombre varchar
+}
+Table periodo {
+    id integer [primary key]
+    nombre varchar
+}
+Table turnos {
+    id integer [primary key]
+    nombre varchar
+}
+Table paralelos {
+    id integer [primary key]
+    nombre varchar
+}
+Table carreras {
+    id integer [primary key]
+    nombre varchar
+}
+Table materias {
+    id integer [primary key]
+    carrera_id integer [ref: > carreras.id]
+    nombre varchar
+    codigo varchar
+}
+Table matriculaciones {
+    id integer [primary key]
+    estudiante_id integer [ref: > estudiantes.id]
+    gestion_id integer [ref: > gestiones.id]
+    nivel_id integer [ref: > niveles.id]
+    periodo_id integer [ref: > periodo.id]
+    carrera_id integer [ref: > carreras.id]
+    fecha_matriculacion date
+}
+Table asignacion_materias {
+    id integer [primary key]
+    matriculacion_id integer [ref: > matriculaciones.id]
+    grupo_academico_id integer [ref: > grupos_academicos.id]
+    estado varchar
+    nota_final decimal(5,2)
+    fecha_asignacion date
+}
+Table grupos_academicos{
+    id integer [primary key]
+    docente_id integer [ref: > docentes.id]
+    gestion_id integer [ref: > gestiones.id]
+    nivel_id integer [ref: > niveles.id]
+    periodo_id integer [ref: > periodo.id]
+    carrera_id integer [ref: > carreras.id]
+    materia_id integer [ref: > materias.id]
+    turno_id integer [ref: > turnos.id]
+    paralelo_id integer [ref: > paralelos.id]
+    fecha_asignaciond date
+    cupo_maximo integer
+    estado varchar
+}
+Table horarios {
+    id integer [primary key]
+    grupo_academico_id integer [ref: > grupos_academicos.id]
+    dia varchar
+    hora_inicio time
+    hora_fin time
+    aula varchar
+    estado varchar
+}
+Table asistencias {
+    id integer [primary key]
+    grupo_academico_id integer [ref: > grupos_academicos.id]
+    fecha date
+    observacion text
+}
+Table asistencia_estudiantes {
+    id integer [primary key]
+    asistencia_id integer [ref: > asistencias.id]
+    estudiante_id integer [ref: > estudiantes.id]
+    estado varchar
+}
+Table calificaciones {
+    id integer [primary key]
+    grupo_academico_id integer [ref: > grupos_academicos.id]
+    tipo varchar
+    descripcion text
+    fecha date
+}
+Table calificaciones_estudiantes {
+    id integer [primary key]
+    calificacion_id integer [ref: > calificaciones.id]
+    estudiante_id integer [ref: > estudiantes.id]
+    nota decimal(5,2)
+}
